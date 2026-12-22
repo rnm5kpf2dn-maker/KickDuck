@@ -1,0 +1,20 @@
+name: AU derle
+on: [push, workflow_dispatch]
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release --parallel 4
+      - run: |
+          P="build/KickDuck_artefacts/Release/AU/Kick Duck.component"
+          codesign --force --deep -s - "$P"
+          mkdir dmg
+          cp -R "$P" dmg/
+          ln -s /Library/Audio/Plug-Ins/Components "dmg/Buraya surukle"
+          hdiutil create -volname "Kick Duck" -srcfolder dmg -ov -format UDZO KickDuck.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KickDuck-DMG
+          path: KickDuck.dmg
