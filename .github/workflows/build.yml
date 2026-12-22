@@ -2,7 +2,7 @@ name: AU derle
 on: [push, workflow_dispatch]
 jobs:
   mac:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - run: cmake -B build -DCMAKE_BUILD_TYPE=Release
